@@ -1,0 +1,60 @@
+body {
+  background-color: #04050a;
+}
+
+.bap {
+  background-color: #0245ca;
+  border-radius: 10px;
+  color: white;
+}
+
+.zorlukKutusu {
+  width: 800px;
+  height: 290px;
+  border-radius: 10px;
+  margin: 25px auto;
+  background-color: #0245ca;
+}
+
+.soruKutusu {
+  width: 500px;
+  height: 580px;
+  border-radius: 10px;
+  margin: 25px auto;
+  background-color: #0245ca;
+}
+
+#soruMetni {
+  font-size: 35px;
+  margin: 15px;
+}
+
+#bitisEkrani {
+  width: 350px;
+  height: 250px;
+  background-color: #0245ca;
+  border-radius: 10px;
+}
+
+#sonucYeri {
+  font-size: 39px;
+  display: flex;
+  justify-content: center;
+}
+
+.bitis {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+  box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.bBS {
+  font-size: 12px;
+  margin-top: 3px;
+}

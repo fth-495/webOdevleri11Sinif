@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz Yarışması</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="baslik">
+      <div class="container bap">
+        <div class="row pt-5">
+          <div class="col-12">
+            <h1 class="anaBaslik text-center">Quiz Yarışması</h1>
+            <p class="anaYazi text-center">Bilgini test etmeye hazır mısın?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zorlukKutusu mt-10" id="baslangicEkrani">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="text-center p-5">
+              Lütfen Başlamadan Zorluk Seviyesini Seçin
+            </h2>
+          </div>
+        </div>
+        <div class="row pt-5">
+          <div class="col-6">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100"
+              id="kolay"
+              onclick="startQuiz('kolay')"
+              class="zorlukButonları"
+            >
+              Kolay <span class="bBS">(5 Soru)</span>
+            </button>
+          </div>
+          <div class="col-6">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100"
+              id="orta"
+              onclick="startQuiz('orta')"
+            >
+              Orta <span class="bBS">(10 Soru)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row pt-5">
+          <div class="col-6">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100"
+              id="zor"
+              onclick="startQuiz('zor')"
+              class="zorlukButonları"
+            >
+              Zor <span class="bBS">(15 Soru)</span>
+            </button>
+          </div>
+          <div class="col-6">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100"
+              id="cokZor"
+              onclick="startQuiz('cokZor')"
+              class="zorlukButonları"
+            >
+              Çok Zor <span class="bBS">(25 Soru)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100 mt-5"
+              id="baslaButon"
+              onclick="quizBasla()"
+            >
+              Quize Başla <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="soruKutusu mt-10" id="soruEkrani" style="display: none">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h4 class="p-4" id="soruBilgisi"></h4>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label="Basic example"
+              aria-valuenow="0"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="progress-bar"
+                id="ilerlemeCubuğu"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 mb-7">
+            <br /><br />
+            <p id="soruMetni">Soru buraya gelecek</p>
+          </div>
+        </div>
+        <div class="row">
+          <button
+            id="cevap1"
+            type="button"
+            class="theme-inverse btn-outline btn-lg rounded-pill w-100 mb-6 py-4"
+            onclick="kontrolEt('A', this)"
+          ></button>
+        </div>
+        <div class="row">
+          <button
+            id="cevap2"
+            type="button"
+            class="theme-inverse btn-outline btn-lg rounded-pill w-100 mb-6 py-4"
+            onclick="kontrolEt('B', this)"
+          ></button>
+        </div>
+        <div class="row">
+          <button
+            id="cevap3"
+            type="button"
+            class="theme-inverse btn-outline btn-lg rounded-pill w-100 mb-6 py-4"
+            onclick="kontrolEt('C', this)"
+          ></button>
+        </div>
+        <div class="row">
+          <button
+            id="cevap4"
+            type="button"
+            class="theme-inverse btn-outline btn-lg rounded-pill w-100 mb-6 py-4"
+            onclick="kontrolEt('D', this)"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bitis" id="bitisKatmani">
+      <div id="bitisEkrani">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="bBaslik text-center mt-6">Tebrikler</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 mt-4">
+            <div id="sonucYeri">sonuç: 3/15</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-11">
+            <button
+              type="button"
+              class="theme-inverse btn-outline btn-lg rounded-pill w-100 mt-12 ms-5"
+              onclick="location.reload()"
+              ;
+            >
+              Yeniden Oyna <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let soruSirasi = 0;
+      let soruSayisi = "0";
+      let zorlukSeviyesi = "";
+      let puan = "0";
+      let aktifSoru;
+      let cevapVerildi = false;
+      let ilerleme = 0;
+
+      function startQuiz(seviye) {
+        zorlukSeviyesi = seviye;
+
+        if (seviye === "kolay") {
+          soruSayisi = 5;
+        } else if (seviye === "orta") {
+          soruSayisi = 10;
+        }
+        if (seviye === "zor") {
+          soruSayisi = 15;
+        }
+        if (seviye === "cokZor") {
+          soruSayisi = 25;
+        }
+
+        console.log(zorlukSeviyesi);
+        console.log(soruSayisi);
+      }
+
+      function quizBasla() {
+        if (zorlukSeviyesi === "") {
+          alert("Lütfen bir zorluk seviyesi seçiniz.");
+          return;
+        }
+
+        document.getElementById("baslangicEkrani").style.display = "none";
+        document.getElementById("soruEkrani").style.display = "block";
+
+        soruGoster();
+      }
+
+      function soruGoster() {
+        cevapVerildi = false;
+
+        const rnd = Math.floor(Math.random() * sorular.length);
+
+        aktifSoru = sorular[rnd];
+
+        sorular.splice(rnd, 1);
+
+        console.log(aktifSoru);
+        console.log("Kalan soru sayısı: " + sorular.length);
+
+        document.getElementById("soruBilgisi").innerHTML =
+          "Soru " + (soruSirasi + 1) + " / " + soruSayisi;
+
+        document.getElementById("soruMetni").innerHTML = aktifSoru.soru;
+
+        document.getElementById("cevap1").innerHTML = aktifSoru.A;
+        document.getElementById("cevap2").innerHTML = aktifSoru.B;
+        document.getElementById("cevap3").innerHTML = aktifSoru.C;
+        document.getElementById("cevap4").innerHTML = aktifSoru.D;
+      }
+
+      function kontrolEt(şık, buton) {
+        if (cevapVerildi === true) {
+          return;
+        } else {
+          if (aktifSoru.cevap === şık) {
+            puan++;
+            console.log("Doğru Cevap");
+            buton.style.backgroundColor = "green";
+          } else {
+            console.log("Yanlış Cevap");
+            buton.style.backgroundColor = "red";
+          }
+          cevapVerildi = true;
+        }
+
+        soruSirasi++;
+        ilerleme = (soruSirasi / soruSayisi) * 100;
+        document.getElementById("ilerlemeCubuğu").style.width = ilerleme + "%";
+
+        setTimeout(function () {
+          buton.style.backgroundColor = "";
+
+          if (soruSayisi > soruSirasi) {
+            soruGoster();
+          } else {
+            document.getElementById("bitisKatmani").style.display = "flex";
+
+            document.getElementById("sonucYeri").innerHTML =
+              "Sonuç: " + puan + "/" + soruSayisi;
+          }
+        }, 1000);
+      }
+
+      const sorular = [
+        {
+          soru: "Türkiye'nin başkenti neresidir?",
+          A: "İstanbul",
+          B: "Ankara",
+          C: "İzmir",
+          D: "Bursa",
+          cevap: "B",
+        },
+        {
+          soru: "Güneş sistemindeki en büyük gezegen hangisidir?",
+          A: "Mars",
+          B: "Dünya",
+          C: "Jüpiter",
+          D: "Venüs",
+          cevap: "C",
+        },
+        {
+          soru: "Dünyanın en büyük okyanusu hangisidir?",
+          A: "Büyük Okyanus",
+          B: "Atlas Okyanusu",
+          C: "Hint Okyanusu",
+          D: "Arktik Okyanusu",
+          cevap: "A",
+        },
+        {
+          soru: "Suyun kimyasal formülü nedir?",
+          A: "CO2",
+          B: "H2O",
+          C: "O2",
+          D: "NaCl",
+          cevap: "B",
+        },
+        {
+          soru: "Bir haftada kaç gün vardır?",
+          A: "5",
+          B: "6",
+          C: "7",
+          D: "8",
+          cevap: "C",
+        },
+        {
+          soru: "Türkiye'nin en uzun nehri hangisidir?",
+          A: "Kızılırmak",
+          B: "Fırat",
+          C: "Dicle",
+          D: "Sakarya",
+          cevap: "A",
+        },
+        {
+          soru: "Dünyanın uydusunun adı nedir?",
+          A: "Mars",
+          B: "Ay",
+          C: "Güneş",
+          D: "Venüs",
+          cevap: "B",
+        },
+        {
+          soru: "İstiklal Marşı'nın yazarı kimdir?",
+          A: "Namık Kemal",
+          B: "Tevfik Fikret",
+          C: "Mehmet Akif Ersoy",
+          D: "Yahya Kemal",
+          cevap: "C",
+        },
+        {
+          soru: "Bir yılda kaç ay vardır?",
+          A: "10",
+          B: "11",
+          C: "13",
+          D: "12",
+          cevap: "D",
+        },
+        {
+          soru: "En hızlı kara hayvanı hangisidir?",
+          A: "Aslan",
+          B: "Çita",
+          C: "At",
+          D: "Kaplan",
+          cevap: "B",
+        },
+        {
+          soru: "Dünya hangi yıldızın etrafında döner?",
+          A: "Sirius",
+          B: "Kutup Yıldızı",
+          C: "Güneş",
+          D: "Vega",
+          cevap: "C",
+        },
+        {
+          soru: "Türkiye'nin en kalabalık şehri hangisidir?",
+          A: "Ankara",
+          B: "İzmir",
+          C: "Bursa",
+          D: "İstanbul",
+          cevap: "D",
+        },
+        {
+          soru: "İnsan vücudunda kanı pompalayan organ hangisidir?",
+          A: "Kalp",
+          B: "Akciğer",
+          C: "Mide",
+          D: "Böbrek",
+          cevap: "A",
+        },
+        {
+          soru: "Kaç mevsim vardır?",
+          A: "2",
+          B: "3",
+          C: "4",
+          D: "5",
+          cevap: "C",
+        },
+        {
+          soru: "Japonya'nın başkenti neresidir?",
+          A: "Seul",
+          B: "Tokyo",
+          C: "Pekin",
+          D: "Bangkok",
+          cevap: "B",
+        },
+        {
+          soru: "Bitkiler fotosentez sırasında hangi gazı üretir?",
+          A: "Azot",
+          B: "Karbondioksit",
+          C: "Oksijen",
+          D: "Hidrojen",
+          cevap: "C",
+        },
+        {
+          soru: "Türkiye hangi iki kıta üzerinde yer alır?",
+          A: "Asya ve Avrupa",
+          B: "Avrupa ve Afrika",
+          C: "Asya ve Afrika",
+          D: "Amerika ve Avrupa",
+          cevap: "A",
+        },
+        {
+          soru: "Satranç oyununda her oyuncunun başlangıçta kaç taşı vardır?",
+          A: "12",
+          B: "14",
+          C: "18",
+          D: "16",
+          cevap: "D",
+        },
+        {
+          soru: "Dünyanın en yüksek dağı hangisidir?",
+          A: "Ağrı Dağı",
+          B: "Everest",
+          C: "K2",
+          D: "Elbruz",
+          cevap: "B",
+        },
+        {
+          soru: "Cumhuriyet hangi tarihte ilan edilmiştir?",
+          A: "23 Nisan 1920",
+          B: "19 Mayıs 1919",
+          C: "29 Ekim 1923",
+          D: "30 Ağustos 1922",
+          cevap: "C",
+        },
+        {
+          soru: "Arıların ürettiği besin nedir?",
+          A: "Süt",
+          B: "Bal",
+          C: "Pekmez",
+          D: "Reçel",
+          cevap: "B",
+        },
+        {
+          soru: "Bir üçgenin kaç kenarı vardır?",
+          A: "3",
+          B: "4",
+          C: "5",
+          D: "6",
+          cevap: "A",
+        },
+        {
+          soru: "Dünyanın en büyük memeli hayvanı hangisidir?",
+          A: "Fil",
+          B: "Zürafa",
+          C: "Mavi balina",
+          D: "Gergedan",
+          cevap: "C",
+        },
+        {
+          soru: "Türk bayrağında hangi şekiller bulunur?",
+          A: "Yıldız ve kare",
+          B: "Ay ve yıldız",
+          C: "Güneş ve ay",
+          D: "Üçgen ve yıldız",
+          cevap: "B",
+        },
+        {
+          soru: "Elektrik akımının birimi nedir?",
+          A: "Volt",
+          B: "Watt",
+          C: "Ohm",
+          D: "Amper",
+          cevap: "D",
+        },
+      ];
+    </script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
